@@ -1,0 +1,13 @@
+forge Version: 1.10.0
+Commit SHA: 083e22994195d6a7e3ad3104d0b57f478c9b9062
+Build Timestamp: 2026-11-19T15:14:31.812228400Z (1795101271)
+Build Profile: build
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 2 tests for test/Counter.t.sol:CounterTest
+[PASS] testFuzz_SetNumber(uint256) (runs: 256, μ: 49599, ~: 52613)
+[PASS] test_Increment() (gas: 51847)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 6.79ms (6.36ms CPU time)
+
+Ran 1 test suite in 8.57ms (6.79ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
