@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 import {AuthorizationToken} from "../src/AuthorizationToken.sol";
-interface Vm { function addr(uint256 privateKey) external returns (address); function sign(uint256 privateKey, bytes32 digest) external returns (uint8 v, bytes32 r, bytes32 s); function warp(uint256 timestamp) external; function expectRevert(bytes calldata data) external; }
-contract AuthorizationTokenTest {
-    Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
+import {Test} from "forge-std/Test.sol";
+contract AuthorizationTokenTest is Test {
     uint256 private constant KEY = 0xC0FFEE;
     AuthorizationToken private token;
     address private signer;
@@ -20,7 +19,8 @@ contract AuthorizationTokenTest {
     }
     function testValidAuthorizationTransfers() public {
         submit(50, 200, bytes32(uint256(1)));
-        require(token.balanceOf(RECIPIENT) == 100 && token.balanceOf(signer) == 400, "transfer");
+        assertEq(token.balanceOf(RECIPIENT), 100);
+        assertEq(token.balanceOf(signer), 400);
     }
     function testAuthorizationCannotReplay() public {
         bytes32 nonce = bytes32(uint256(2));

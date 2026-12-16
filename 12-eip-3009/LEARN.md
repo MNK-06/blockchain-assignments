@@ -1,30 +1,32 @@
 ﻿# Learn: EIP-3009
 
-EIP-3009 is a token authorization format. A holder signs permission for a transfer, and another account can submit it. EIP-712 signs the structured fields, while a nonce and time window limit reuse.
+EIP-3009 lets a holder sign permission for a token transfer so another account can submit it. EIP-712 signs the structured fields, while a nonce and time window limit reuse.
 
 ## Contract functions in order
-1. Type hashes define the EIP-712 domain and transfer authorization format.
-2. Token name, symbol, supply, balances, authorization state, errors, and events define the token and nonce records.
-3. The constructor creates the initial supply for the deployer.
+1. Type hashes define the signature domain and transfer fields.
+2. Token metadata, supply, balances, and authorization state store token and nonce data.
+3. The constructor creates initial tokens for the deployer.
 4. `transfer` moves tokens from the caller.
-5. `domainSeparator` binds the signature to name, version, chain ID, and this contract.
-6. `transferWithAuthorization` checks the time window and nonce, hashes all signed fields, recovers the signer, marks the nonce used, checks balance, and transfers tokens.
+5. `domainSeparator` binds signatures to the token name, version, chain ID, and contract.
+6. `transferWithAuthorization` checks time and nonce, hashes the signed fields, recovers the sender, marks the nonce used, checks balance, and transfers tokens.
 
 ## Test ideas
-- `testValidAuthorizationTransfers`: a valid local signature can move the authorized amount.
-- `testAuthorizationCannotReplay`: the same signer nonce cannot be used twice.
-- `testAuthorizationMustBeWithinTimeWindow`: future and expired signatures fail.
-- `testInvalidSignatureReverts`: bad signature components are rejected.
+- `testValidAuthorizationTransfers`: a valid test signature transfers the authorized amount.
+- `testAuthorizationCannotReplay`: a signer nonce cannot be used twice.
+- `testAuthorizationMustBeWithinTimeWindow`: future and expired authorizations fail.
+- `testInvalidSignatureReverts`: invalid signature values are rejected.
+
+The tests inherit forge-std `Test` and use `vm.sign`, `vm.addr`, `vm.warp`, and `vm.expectRevert`.
 
 ## Questions and answers
-- **Who submits the transfer?** Any relayer can submit it; the holder signs it.
-- **What is the nonce for?** It gives each authorization a unique single-use identifier.
-- **Why include time bounds?** The holder can limit when a relayer may use the permission.
-- **What does the signature cover?** Sender, recipient, amount, bounds, nonce, and EIP-712 domain.
+- **Who submits the transfer?** Any relayer; the holder supplies a signature.
+- **What is the nonce for?** It makes each authorization single-use.
+- **Why include time bounds?** They limit when the relayer may use the permission.
+- **What does the signature cover?** Sender, recipient, amount, bounds, nonce, and domain.
 
-## Common traps
-- Mark a nonce used before making external interactions so replays cannot race; a later revert rolls back the nonce mark.
-- Include chain and verifying contract in the domain to block cross-chain and cross-token replay.
-- Check the exact time-bound inequalities expected by the standard.
-- Raw `ecrecover` needs malleability checks in production; prefer a vetted signature library.
-- This small example intentionally omits the full ERC-20 allowance interface.
+## Common mistakes and security traps
+- Mark the nonce used before external interactions; a later revert rolls back the mark.
+- Include chain ID and verifying contract to block cross-domain replay.
+- Match the EIP-3009 time-bound inequalities exactly.
+- Raw `ecrecover` needs malleability checks in production; use a vetted signature library.
+- This teaching token omits the full ERC-20 allowance interface.
