@@ -1,37 +1,36 @@
 ﻿# Learn: Custom Stable Coin UUPS
 
-This project combines a stablecoin-style token with a UUPS proxy pattern. The token logic is replaceable while the proxy keeps balances and supply. The chosen token model has admin minting and holder burning; it does not enforce a market price.
+This project combines an upgradeable token with an OpenZeppelin UUPS proxy. The proxy keeps state while implementation code can change. The chosen token model has owner minting and holder burning; it does not guarantee a market price.
 
-The local proxy code is a handwritten learning version copied from assignment 13 because OpenZeppelin could not be downloaded. It is not audited OpenZeppelin code.
-
-## Contract walk-through
-1. The inherited UUPS base provides the proxy owner and upgrade checks.
-2. `name`, `symbol`, and `decimals` describe the token.
-3. `totalSupply`, `balanceOf`, and `allowance` track token amounts and spending permission.
-4. `initializeStableCoin` sets the owner once, creates an initial supply, and assigns it to the initializer caller.
-5. `mint` lets only the proxy owner create tokens for a nonzero address.
-6. `burn` lets a holder destroy their own tokens.
-7. `transfer` sends tokens from the caller.
-8. `approve` gives a spender a token limit.
-9. `transferFrom` moves tokens for a holder using and reducing that limit.
-10. `_transfer` validates recipient and balance before updating accounts.
-11. `version` returns 1 in V1. V2 overrides it to return 2; no new state is added.
-12. The inherited `upgradeToAndCall` authorizes an implementation upgrade through the proxy.
+## Contract functions in order
+1. `StableCoinV1` uses OpenZeppelin `Initializable`, `ERC20Upgradeable`, `OwnableUpgradeable`, and `UUPSUpgradeable`.
+2. The constructor disables initialization on the implementation contract.
+3. `initializeStableCoin` runs once through the proxy, sets token metadata and owner, and mints the initial supply to the caller.
+4. `mint` lets only the owner create tokens.
+5. `burn` lets a holder destroy their own tokens.
+6. `version` returns 1 in V1.
+7. `_authorizeUpgrade` restricts OpenZeppelin's UUPS upgrade function to the owner.
+8. `StableCoinV2` overrides `version` to return 2 and adds no storage.
+9. OpenZeppelin `ERC1967Proxy` stores the implementation address and delegates calls to it.
+10. Inherited OpenZeppelin ERC-20 functions provide `transfer`, `approve`, `transferFrom`, balances, and supply accounting.
 
 ## Test ideas
-- `testInitialSupplyAndOwnerMint`: initialization and privileged minting work.
-- `testHolderCanBurn`: holder balance and total supply fall together.
-- `testNonOwnerCannotMint`: only the configured owner can mint.
-- `testUpgradePreservesTokenData`: new logic is active while supply, balance, and owner stay intact.
+- `testInitialSupplyAndOwnerMint`: initialization creates the supply and owner mint works.
+- `testHolderCanBurn`: the holder's balance and total supply decrease.
+- `testNonOwnerCannotMint`: minting is restricted.
+- `testUpgradePreservesTokenData`: V2 is active and owner, balance, and supply remain.
+
+The tests inherit forge-std `Test` and use its assertions and `vm` cheatcodes.
 
 ## Questions and answers
-- **Where are balances stored after an upgrade?** In the proxy's storage.
+- **Where are balances kept during an upgrade?** In the proxy's storage.
 - **Who can mint?** The proxy owner.
-- **Who can burn?** Each holder can burn their own tokens.
-- **Does it guarantee a dollar price?** No, it has no collateral or peg enforcement.
+- **Who can burn?** Any holder can burn their own tokens.
+- **Does this token enforce a dollar price?** No; it has no collateral or peg system.
 
-## Common traps
-- Keep inherited storage order stable between versions.
-- Initialize through the proxy exactly once; implementation constructors do not initialize proxy storage.
-- Owner mint authority is powerful and needs careful key management in a real system.
-- This handmade proxy is for learning, not production use; the exact OpenZeppelin requirement remains unfinished.
+## Common mistakes and security traps
+- Keep inherited storage layout compatible between versions.
+- Initialize through the proxy exactly once.
+- Protect `_authorizeUpgrade`; otherwise an attacker could replace token logic.
+- The owner has powerful mint authority.
+- Follow OpenZeppelin upgrade safety checks before production use.
