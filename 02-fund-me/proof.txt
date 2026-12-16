@@ -1,0 +1,18 @@
+forge Version: 1.10.0
+Commit SHA: 083e22994195d6a7e3ad3104d0b57f478c9b9062
+Build Timestamp: 2026-11-19T15:14:31.812228400Z (1795101271)
+Build Profile: build
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 7 tests for test/FundMe.t.sol:FundMeTest
+[PASS] test_FundFailsBelowFiveDollars() (gas: 44062)
+[PASS] test_FundUpdatesRecords() (gas: 122139)
+[PASS] test_MinimumUsdIsFive() (gas: 5837)
+[PASS] test_OnlyOwnerCanWithdraw() (gas: 32168)
+[PASS] test_OwnerIsDeployer() (gas: 5967)
+[PASS] test_PriceConversion() (gas: 11564)
+[PASS] test_WithdrawSendsEthToOwner() (gas: 150224)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 6.28ms (8.69ms CPU time)
+
+Ran 1 test suite in 10.31ms (6.28ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
