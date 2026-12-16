@@ -1,35 +1,33 @@
 ﻿# Learn: ERC-721 NFT
 
-ERC-721 is a token standard for unique items. A token ID identifies one NFT, and each ID has one owner. It exists so wallets and marketplaces can use a shared way to inspect and transfer NFTs.
+ERC-721 is a token standard for unique items. A token ID identifies one NFT, and each ID has one owner. OpenZeppelin's `ERC721` provides the standard ownership and transfer behavior.
 
 ## Contract functions in order
-1. `name`, `symbol`, owner and mappings hold collection information and token records.
-2. `supportsInterface` reports support for the ERC-721 and ERC-165 interface identifiers.
-3. `ownerOf` returns the owner or reverts if the token does not exist.
-4. `mint` lets only the deployer create a new token for a nonzero address.
-5. `approve` authorizes one address to transfer a particular token.
-6. `setApprovalForAll` authorizes or revokes an operator for all the caller's NFTs.
-7. `transferFrom` checks current ownership and approval, changes balances and owner, clears the old token approval, and emits `Transfer`.
-8. The two `safeTransferFrom` versions support transfers with or without extra data.
-9. `_safeTransfer` performs the transfer and, for contract recipients, calls `onERC721Received`; a missing or incorrect response reverts.
+1. The import brings in OpenZeppelin `ERC721`.
+2. `minter` stores the deploying address; `NotMinter` reports unauthorized mint attempts.
+3. The constructor sets the collection name and symbol and records the minter.
+4. `mint` checks the caller and uses `_safeMint`, which creates the NFT and checks contract recipients can receive it.
+
+The inherited OpenZeppelin functions include `ownerOf`, `balanceOf`, `approve`, `setApprovalForAll`, `transferFrom`, and `safeTransferFrom`.
 
 ## Test ideas
-- `testMintAndTransfer`: owner and balances update.
-- `testApprovedOperatorCanTransfer`: a single-token approval works and is cleared.
-- `testSafeTransferToReceiver`: a contract returning the required receiver selector accepts an NFT.
-- `testUnauthorizedTransferReverts`: an unrelated address cannot transfer.
-- `testMintRejectsNonOwner`: minting is restricted.
-- `testOwnerOfRejectsMissingToken`: unknown IDs are rejected.
+- `testMintAndTransfer`: token ownership and balances change correctly.
+- `testApprovedOperatorCanTransfer`: token approval allows transfer and is cleared afterward.
+- `testSafeTransferToReceiver`: a compatible contract receiver accepts an NFT.
+- `testUnauthorizedTransferReverts`: an unrelated account cannot transfer.
+- `testMintRejectsNonOwner`: only the configured minter can mint.
+- `testOwnerOfRejectsMissingToken`: an unknown token ID is rejected.
+
+The tests inherit forge-std `Test` for assertions and `vm.prank`.
 
 ## Questions and answers
 - **How is an NFT different from a fungible token?** Each token ID is unique rather than interchangeable.
-- **What is token approval?** Permission for one address to transfer one token.
-- **Why safe transfer?** It prevents sending an NFT to a contract that cannot handle it.
-- **Who can mint in this example?** Only the deploying owner.
+- **Who can mint in this example?** The deploying address.
+- **What is token approval?** Permission to transfer one token or all of an owner's tokens.
+- **Why safe transfer?** It checks that a contract recipient can handle an NFT.
 
-## Common traps
-- Keep balances and ownership mappings consistent on every transfer.
-- Clear per-token approval after a transfer.
-- Check the recipient is not zero.
-- A contract recipient must return the exact receiver callback selector for safe transfer.
-- This compact educational implementation does not cover every metadata or marketplace extension.
+## Common mistakes and security traps
+- Use safe minting when a contract may receive a token.
+- Keep the minter rule clear; mint authority can create new NFTs.
+- Verify the receiver callback selector when implementing a custom receiver.
+- OpenZeppelin handles ownership bookkeeping; avoid duplicating its mappings or transfer logic.
