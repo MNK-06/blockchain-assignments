@@ -1,38 +1,33 @@
-# Learn: ERC-20 Token
+﻿# Learn: ERC-20 Token
 
-An ERC-20 is a common set of rules for fungible tokens: every unit has the same value and wallets can use the same balance, transfer, and approval interface. It lets wallets and apps work with many tokens in a consistent way.
+An ERC-20 is a shared set of rules for fungible tokens. Fungible means each unit is interchangeable with another unit of the same token. OpenZeppelin Contracts is a library: reusable, reviewed code that provides a standard token implementation.
 
 ## Contract walk-through
-
-1. `name`, `symbol`, and `decimals` describe the token. A decimal is a display convention; this example stores whole units directly.
-2. `totalSupply` is the number of created tokens. `owner` remembers the deployer and cannot change.
-3. `balanceOf` maps each wallet to its token amount. `allowance` records how much a spender may move for an owner.
-4. The constructor sets the deployer as owner, creates the initial supply, credits it to that wallet, and emits `Transfer` from the zero address to mark creation.
-5. `transfer` sends the caller's tokens and returns true when successful.
-6. `approve` sets the caller's spending limit for a spender and emits `Approval`.
-7. `transferFrom` spends an approved amount on behalf of another wallet. The maximum `uint256` allowance is treated as unlimited; other allowances decrease after use.
-8. `_transfer` is an internal helper used by both transfer functions. It rejects a zero recipient and a sender without enough tokens, then updates both balances and emits `Transfer`.
+1. The import brings in OpenZeppelin's `ERC20` implementation.
+2. `MyToken` inherits that implementation, so it gets standard supply, balance, transfer, approval, and delegated-transfer behavior.
+3. The constructor sets the token name and ticker symbol through the parent constructor.
+4. `_mint` creates the requested initial supply and credits it to the deploying address. This token has no later mint or burn function.
 
 ## Test ideas
+- `testInitialSupplyBelongsToDeployer`: creation sets total supply and deployer balance.
+- `testTransfer`: holder balances change by the transferred amount.
+- `testTransferFromUsesAllowance`: an approved spender can transfer, and the allowance decreases.
+- `testTransferRejectsZeroAddress`: OpenZeppelin rejects an unusable zero recipient.
+- `testTransferRejectsInsufficientBalance`: a holder cannot spend more tokens than they own.
+- `testTransferFromRejectsInsufficientAllowance`: a spender cannot transfer more than approved.
 
-- `testInitialSupplyBelongsToDeployer`: creation makes supply and deployer balance match.
-- `testTransfer`: balances move by exactly the requested amount.
-- `testTransferFromUsesAllowance`: an approved spender can move tokens and the allowance falls by the amount used.
-- `testTransferRejectsZeroAddress`: tokens cannot be sent to the unusable zero address.
-- `testTransferRejectsInsufficientBalance`: a wallet cannot spend tokens it does not own.
-- `testTransferFromRejectsInsufficientAllowance`: a spender cannot move more than approved.
+The tests inherit forge-std `Test`, which provides assertions and `vm` cheatcodes. A cheatcode is a local testing command that Foundry exposes to tests, such as changing the sender with `vm.prank`.
 
 ## Questions a teacher may ask
 
-1. **What makes an ERC-20 fungible?** Each unit is interchangeable with another unit of the same token.
-2. **What is an allowance?** A limit that lets another address move tokens for the token owner.
-3. **Why emit events?** Wallets and off-chain programs can track transfers and approvals from transaction logs.
-4. **What does `decimals` do?** It tells interfaces how to display fractional units; it does not change Solidity integer arithmetic.
+1. **What makes ERC-20 tokens fungible?** Each unit has the same value and rules as another unit of that token.
+2. **What is an allowance?** Permission for a spender address to move up to a set amount for a holder.
+3. **What does `_mint` do?** It creates token units, increases total supply, and credits a balance.
+4. **Why use OpenZeppelin?** It provides a common implementation so the assignment does not need to reimplement token accounting.
 
 ## Common mistakes and security traps
 
-- Forgetting to check the sender balance or allowing arithmetic to wrap. Solidity 0.8 checks arithmetic, and this contract checks before subtraction.
-- Forgetting to reduce an allowance after spending it.
-- Approving a zero address or sending tokens to it, which can make tokens inaccessible.
-- Changing a nonzero allowance directly can create a transaction-ordering risk for some integrations. Users can set it to zero before setting a new value.
-- This teaching token has no mint or burn function after construction; its supply stays fixed.
+- A direct allowance change can have transaction-ordering risks for integrations; a user can set it to zero before setting a new nonzero value.
+- Never add a public mint function without deciding who is allowed to create new supply.
+- `decimals` changes display conventions, not Solidity's integer arithmetic.
+- Keep the library import remapping pointed at the installed package path.
