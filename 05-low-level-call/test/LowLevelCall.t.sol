@@ -2,10 +2,9 @@
 pragma solidity ^0.8.20;
 
 import {LowLevelCall, CallTarget, RejectEther} from "../src/LowLevelCall.sol";
-interface Vm { function deal(address account, uint256 balance) external; }
+import {Test} from "forge-std/Test.sol";
 
-contract LowLevelCallTest {
-    Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
+contract LowLevelCallTest is Test {
     LowLevelCall private demo;
     CallTarget private target;
     RejectEther private rejector;
@@ -14,22 +13,27 @@ contract LowLevelCallTest {
 
     function testCallChangesTargetState() public {
         (bool ok,) = demo.callTarget(address(target), abi.encodeCall(CallTarget.setValue, (42)));
-        require(ok && target.value() == 42, "call did not update state");
+        assertTrue(ok);
+        assertEq(target.value(), 42);
     }
     function testStaticcallReadsWithoutChangingState() public view {
         (bool ok, bytes memory data) = demo.staticCallTarget(address(target), abi.encodeWithSelector(bytes4(keccak256("value()"))));
-        require(ok && abi.decode(data, (uint256)) == 0, "staticcall read failed");
+        assertTrue(ok);
+        assertEq(abi.decode(data, (uint256)), 0);
     }
     function testCallTargetFailureReturnsFalseAndRevertData() public {
         (bool ok, bytes memory data) = demo.callTarget(address(target), abi.encodeCall(CallTarget.fail, ()));
-        require(!ok && data.length > 0, "failure not reported");
+        assertFalse(ok);
+        assertGt(data.length, 0);
     }
     function testEtherCallTransfersValue() public {
         (bool ok,) = demo.sendEther{value: 1 ether}(payable(address(this)));
-        require(ok && address(this).balance == 5 ether, "ether send failed");
+        assertTrue(ok);
+        assertEq(address(this).balance, 5 ether);
     }
     function testEtherCallReportsRejectedPayment() public {
         (bool ok, bytes memory data) = demo.sendEther{value: 1 ether}(payable(address(rejector)));
-        require(!ok && data.length > 0, "rejection not reported");
+        assertFalse(ok);
+        assertGt(data.length, 0);
     }
 }

@@ -1,21 +1,23 @@
 ﻿# 05 - Low-Level Calls
 
 ## What this is
-This project demonstrates Solidity's low-level `call`, `staticcall`, and value-bearing `call`. Each returns a success flag and return data, so the caller must inspect failure instead of assuming the call worked.
+This project demonstrates Solidity's low-level `call`, `staticcall`, and value-bearing `call`. The examples return the EVM success flag and raw return data so the caller can handle failures.
 
 ## How to check it
 Run `forge build` and `forge test -vvv` from this folder.
 
 ## Proof it works
-Foundry 1.10.0, Solidity 0.8.39; forced build successful; 5 passed, 0 failed, 0 skipped. Full output: `proof.txt`.
+Foundry 1.10.0, Solidity 0.8.39; forced build succeeded; 5 passed, 0 failed, 0 skipped. Full output is in `proof.txt`.
 
 ## What the tests check
-State-changing call, read-only static call, target revert reporting, successful Ether payment, and rejected Ether payment with failure data.
+State-changing calls, read-only static calls, target revert reporting, successful Ether payment, and rejected Ether payment reporting.
 
 ## Project layout
-- `src/LowLevelCall.sol` - examples plus test target contracts.
-- `test/LowLevelCall.t.sol` - tests.
-- `foundry.toml`, `proof.txt`, `LEARN.md` - settings, run output, and study notes.
+- `src/LowLevelCall.sol` - call examples and test targets.
+- `test/LowLevelCall.t.sol` - tests using forge-std `Test` and `vm`.
+- `lib/forge-std/` - installed test library.
+- `remappings.txt` - forge-std import path.
+- `foundry.toml`, `proof.txt`, `LEARN.md` - settings, output, and study notes.
 
 ## What I learned
-Low-level calls do not automatically bubble up a target's revert. The caller receives a boolean and bytes and must choose how to handle them. `staticcall` prevents state changes for the duration of the call.
+A low-level call returns a status flag that the caller must inspect. `staticcall` prevents state changes for the duration of a call.
