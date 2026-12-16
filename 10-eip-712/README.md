@@ -1,10 +1,10 @@
 ﻿# 10 - EIP-712 Typed Data
 
 ## What this is
-EIP-712 hashes structured data with a domain separator. The domain ties a signature to a name, version, chain ID, and verifying contract so signatures cannot be freely replayed elsewhere.
+EIP-712 hashes structured data with a domain separator. The domain binds a signature to an app name, version, chain ID, and verifying contract.
 
 ## How to check it
-Run `forge build` and `forge test -vvv` from this folder.
+Run `forge build` and `forge test -vvv` here.
 
 ## Proof it works
 Foundry 1.10.0, Solidity 0.8.39; forced build succeeded; 3 passed, 0 failed, 0 skipped. Full output is in `proof.txt`.
@@ -13,9 +13,10 @@ Foundry 1.10.0, Solidity 0.8.39; forced build succeeded; 3 passed, 0 failed, 0 s
 Typed signature recovery, chain ID separation, and message-content binding.
 
 ## Project layout
-- `src/TypedMail.sol` - domain and typed Mail digest/recovery.
-- `test/TypedMail.t.sol` - local signature tests using `vm.sign`.
-- `foundry.toml`, `proof.txt`, `LEARN.md` - settings, output, and notes.
+- `src/TypedMail.sol` - typed data hashing and signer recovery.
+- `test/TypedMail.t.sol` - tests using forge-std `Test` and `vm.sign`.
+- `lib/forge-std/` and `remappings.txt` - installed test library and mapping.
+- `proof.txt` and `LEARN.md` - run output and study notes.
 
 ## What I learned
-Typed data includes both a domain and a typed structure. Both parts are hashed into the signed digest, so changing either invalidates the signature.
+A typed signature includes both the domain and message fields. Changing either changes the signed digest.
