@@ -18,6 +18,11 @@
 | 14 | Custom Stable Coin UUPS | Upgradeable token storage, mint/burn rules, and upgrade state retention | 4 | **Uses a copy of assignment 13's handwritten proxy, not OpenZeppelin.** No collateral or peg enforcement. |
 | 15 | Chainlink CCIP | Fee-quoted message sending and authenticated receiver callbacks | 3 | **Uses a local in-project simulator, not `chainlink-local`.** The required package was absent and network access was unavailable. |
 | 16 | Custom CCIP | Custom payloads plus source-chain and source-app allowlisting | 4 | **Uses a local in-project simulator, not `chainlink-local`.** The required package was absent and network access was unavailable. |
+| 17 | Escrow Contract | Buyer/seller/arbiter state machine, disputes, and safe ETH payouts | 17 | No deadline or timeout refund; payouts are push-style. |
+| 18 | Factory Contract | Deploying contracts with CREATE and CREATE2, predicting addresses | 12 | Deploys full copies; minimal-proxy clones are mentioned in notes only. |
+| 19 | NFT Marketplace | Listing, buying, fees, pull payments, and re-entrancy protection | 17 | Exact-price buys only; no auctions or offers. |
+| 20 | Solidity Programming | Core language features in one student-registry app | 14 | No brief was given; scope chosen to cover the core language features. |
+| 21 | Blockchain Fundamentals | Hashing, chained blocks, Merkle roots, proof of work, tamper detection | 12 | Teaching model inside one contract; no brief was given. |
 
 Test counts for 01 and 02 come from their existing proof files. Counts for 03–16 come from the captured Forge proof outputs in each folder. All assignments 03–16 compiled and passed their recorded test suites with Foundry 1.10.0 and Solidity 0.8.39.
 
@@ -38,6 +43,12 @@ Test counts for 01 and 02 come from their existing proof files. Counts for 03–
 13. 15 Chainlink CCIP
 14. 16 Custom CCIP
 
+New assignments 17–21 (easiest to hardest): 21 Blockchain Fundamentals, 20 Solidity Programming, 18 Factory Contract, 17 Escrow Contract, 19 NFT Marketplace.
+
 ## Work status
 
 All 14 new assignment folders have contracts, tests, `README.md`, `LEARN.md`, and real `proof.txt` output. Forge's attempted `forge init` and dependency installs could not reach GitHub, so the projects were assembled locally. One local commit was created for each assignment 03 through 16. No push was run.
+
+## Assignments 17–21 (added Dec 2026)
+
+Escrow Contract, Factory Contract, NFT Marketplace, Solidity Programming and Blockchain Fundamentals (all assigned Dec 15) follow the same layout: `src/`, `test/`, `README.md`, `LEARN.md`, `proof.txt`, `foundry.toml`, `remappings.txt` and vendored `lib/`. Their `proof.txt` files were produced with Foundry 1.7.1 and Solidity 0.8.39. All 16 earlier assignments were re-run with the same setup and still pass.
