@@ -1,0 +1,30 @@
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+Compiling 39 files with Solc 0.8.39
+Solc 0.8.39 finished in 2.27s
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 17 tests for test/NFTMarketplace.t.sol:NFTMarketplaceTest
+[PASS] testBuyMovesNftAndSplitsMoney() (gas: 163212)
+[PASS] testBuyUnlistedReverts() (gas: 28279)
+[PASS] testBuyWithWrongAmountReverts() (gas: 112818)
+[PASS] testBuyerContractWithoutReceiverReverts() (gas: 356937)
+[PASS] testCannotBuySameItemTwice() (gas: 165890)
+[PASS] testCannotListTwice() (gas: 101122)
+[PASS] testFeeAboveMaxRejected() (gas: 60014)
+[PASS] testFuzzMoneyAlwaysAddsUp(uint96) (runs: 256, μ: 158760, ~: 159944)
+[PASS] testListKeepsNftWithSeller() (gas: 101622)
+[PASS] testListNeedsApproval() (gas: 31062)
+[PASS] testListWorksWithApprovalForAll() (gas: 103205)
+[PASS] testOnlyOwnerCanList() (gas: 20495)
+[PASS] testReentrantWithdrawGetsPaidOnce() (gas: 564114)
+[PASS] testSellerAndOwnerWithdraw() (gas: 202796)
+[PASS] testStaleListingAfterSellerMovesNft() (gas: 124658)
+[PASS] testUpdateAndCancel() (gas: 89950)
+[PASS] testZeroPriceRejected() (gas: 47509)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 17.09ms (17.57ms CPU time)
+
+Ran 1 test suite in 19.54ms (17.09ms CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)
