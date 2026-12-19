@@ -1,0 +1,27 @@
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+Compiling 21 files with Solc 0.8.39
+Solc 0.8.39 finished in 2.18s
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 14 tests for test/StudentRegistry.t.sol:StudentRegistryTest
+[PASS] testAddScoreChecks() (gas: 256052)
+[PASS] testClassFullAtMax() (gas: 10397984)
+[PASS] testConstructorSetsOwnerAndFee() (gas: 10288)
+[PASS] testEnrollChecks() (gas: 181680)
+[PASS] testEnrollStoresStructAndEmitsEvent() (gas: 171455)
+[PASS] testFuzzAverageMatchesLibrary(uint8,uint8,uint8) (runs: 256, μ: 352398, ~: 359474)
+[PASS] testGradeCountTracksEveryone() (gas: 446887)
+[PASS] testLetterForIsPure() (gas: 16200)
+[PASS] testOverrideBlocksZeroAddressOwner() (gas: 22419)
+[PASS] testOwnerWithdrawsEverything() (gas: 203938)
+[PASS] testReceiveAndFallback() (gas: 45558)
+[PASS] testRecordIdIsDeterministic() (gas: 175455)
+[PASS] testScoresAndGrades() (gas: 308581)
+[PASS] testTryCatchReader() (gas: 467568)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 22.75ms (25.78ms CPU time)
+
+Ran 1 test suite in 26.05ms (22.75ms CPU time): 14 tests passed, 0 failed, 0 skipped (14 total tests)
