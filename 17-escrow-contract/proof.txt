@@ -1,0 +1,30 @@
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+Compiling 21 files with Solc 0.8.39
+Solc 0.8.39 finished in 1.97s
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 17 tests for test/Escrow.t.sol:EscrowTest
+[PASS] testArbiterCannotActWithoutDispute() (gas: 156541)
+[PASS] testBuyerCannotRefundThemself() (gas: 155055)
+[PASS] testBuyerConfirmPaysSeller() (gas: 197250)
+[PASS] testCannotPayTwice() (gas: 195777)
+[PASS] testCreateDealStoresDetailsAndHoldsEth() (gas: 159162)
+[PASS] testCreateRejectsBadParties() (gas: 38840)
+[PASS] testCreateRejectsZeroValue() (gas: 9964)
+[PASS] testDisputeArbiterPaysSeller() (gas: 194111)
+[PASS] testDisputeArbiterRefundsBuyer() (gas: 171920)
+[PASS] testDisputeFreezesBuyerAndSeller() (gas: 163833)
+[PASS] testFuzzDealsAreKeptSeparate(uint96,uint96) (runs: 256, μ: 321763, ~: 321763)
+[PASS] testOnlyArbiterCanResolve() (gas: 159244)
+[PASS] testOnlyBuyerCanConfirm() (gas: 155163)
+[PASS] testOutsiderCannotDispute() (gas: 155246)
+[PASS] testReentrancyCannotPayTwice() (gas: 331892)
+[PASS] testRejectedPaymentRollsBack() (gas: 250115)
+[PASS] testSellerCanRefundBuyer() (gas: 169661)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 14.54ms (14.69ms CPU time)
+
+Ran 1 test suite in 18.70ms (14.54ms CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)
