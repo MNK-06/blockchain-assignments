@@ -1,0 +1,25 @@
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+Compiling 21 files with Solc 0.8.39
+Solc 0.8.39 finished in 2.11s
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 12 tests for test/MiniBlockchain.t.sol:MiniBlockchainTest
+[PASS] testDifficultyAboveLimitRejected() (gas: 39310)
+[PASS] testDifficultyZeroAcceptsAnyNonce() (gas: 2261739)
+[PASS] testEmptyBlockRejected() (gas: 9874)
+[PASS] testFuzzTinyChangeGivesDifferentHash(string,string) (runs: 256, μ: 52507, ~: 52510)
+[PASS] testGenesisBlock() (gas: 46695)
+[PASS] testMerkleProofForThreeTransactions() (gas: 31815)
+[PASS] testMerkleRootBasics() (gas: 26117)
+[PASS] testMinedBlockLinksToPrevious() (gas: 1065923)
+[PASS] testProofOfWorkHashHasLeadingZeros() (gas: 528384)
+[PASS] testRehashingOneBlockBreaksTheNextLink() (gas: 1057748)
+[PASS] testTamperedTransactionIsDetected() (gas: 1075319)
+[PASS] testWrongNonceIsRejected() (gas: 333572)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 15.50ms (22.35ms CPU time)
+
+Ran 1 test suite in 17.04ms (15.50ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)
