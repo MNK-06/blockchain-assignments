@@ -1,0 +1,25 @@
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+Compiling 22 files with Solc 0.8.39
+Solc 0.8.39 finished in 2.00s
+Compiler run successful!
+No files changed, compilation skipped
+
+Ran 12 tests for test/StorageFactory.t.sol:StorageFactoryTest
+[PASS] testBadIndexReverts() (gas: 11315)
+[PASS] testChildPeopleList() (gas: 965994)
+[PASS] testChildrenOfListsOnlyThatOwner() (gas: 2312070)
+[PASS] testCreate2DifferentOwnerGivesDifferentAddress() (gas: 16680)
+[PASS] testCreate2LandsOnPredictedAddress() (gas: 806993)
+[PASS] testCreate2SameSaltTwiceReverts() (gas: 1040456001)
+[PASS] testCreateAddressFollowsFactoryNonce() (gas: 794235)
+[PASS] testCreateDeploysChildOwnedByCaller() (gas: 800713)
+[PASS] testEachChildHasItsOwnStorage() (gas: 1617390)
+[PASS] testFuzzPredictionAlwaysMatches(bytes32,address) (runs: 256, μ: 802035, ~: 802035)
+[PASS] testOnlyChildOwnerCanStoreThroughFactory() (gas: 796397)
+[PASS] testOutsiderCannotStoreDirectlyInChild() (gas: 821119)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 13.25ms (14.13ms CPU time)
+
+Ran 1 test suite in 14.74ms (13.25ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)
